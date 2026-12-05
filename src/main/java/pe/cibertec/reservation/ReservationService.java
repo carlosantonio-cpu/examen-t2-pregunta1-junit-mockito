@@ -9,6 +9,7 @@ public class ReservationService {
     }
 
     public String register(Reservation reservation) {
-        return null;
+        reservationRepository.save(reservation);
+        return "El registro ha sido exitoso";
     }
 }

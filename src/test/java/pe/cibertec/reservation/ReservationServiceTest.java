@@ -1,3 +1,4 @@
+
 package pe.cibertec.reservation;
 
 import org.junit.jupiter.api.DisplayName;
@@ -39,6 +40,27 @@ class ReservationServiceTest {
                         result
                 ),
                 () -> verify(reservationRepository).save(reservation)
+        );
+    }
+
+    @Test
+    @DisplayName("TC-02: Rechazar una habitación con formato inválido")
+    void shouldRejectReservationWithInvalidRoomNumber() {
+
+        Reservation reservation = new Reservation(
+                "A23",
+                "Carlos",
+                LocalDate.now().plusDays(1)
+        );
+
+        String result = reservationService.register(reservation);
+
+        assertAll(
+                () -> assertEquals(
+                        "Número de habitación inválido",
+                        result
+                ),
+                () -> verify(reservationRepository, never()).save(reservation)
         );
     }
 }

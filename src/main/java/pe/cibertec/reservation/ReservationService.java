@@ -13,7 +13,7 @@ public class ReservationService {
         if (reservation.getRoomNumber() == null ||
                 !reservation.getRoomNumber().matches("[1-3][0-9]{2}")) {
 
-            return "Número de habitación inválido";
+            return "Ingrese una habitación valida";
         }
 
         reservationRepository.save(reservation);

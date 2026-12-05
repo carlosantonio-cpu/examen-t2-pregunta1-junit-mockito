@@ -86,5 +86,26 @@ class ReservationServiceTest {
         );
     }
 
+    @Test
+    @DisplayName("TC-04: Rechazar una fecha de reserva inválida")
+    void shouldRejectReservationWithInvalidDate() {
+
+        Reservation reservation = new Reservation(
+                "123",
+                "Carlos",
+                LocalDate.now()
+        );
+
+        String result = reservationService.register(reservation);
+
+        assertAll(
+                () -> assertEquals(
+                        "Debe ingresar una fecha valida",
+                        result
+                ),
+                () -> verify(reservationRepository, never()).save(reservation)
+        );
+    }
+
 
 }

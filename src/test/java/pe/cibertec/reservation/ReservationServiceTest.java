@@ -108,4 +108,50 @@ class ReservationServiceTest {
     }
 
 
+    @Test
+    @DisplayName("TC-05: Rechazar reservas con campos en blanco")
+    void shouldRejectReservationWithBlankFields() {
+
+        Reservation blankRoom = new Reservation(
+                "",
+                "Carlos",
+                LocalDate.now().plusDays(1)
+        );
+
+        Reservation blankClient = new Reservation(
+                "123",
+                "",
+                LocalDate.now().plusDays(1)
+        );
+
+        Reservation blankDate = new Reservation(
+                "123",
+                "Carlos",
+                null
+        );
+
+        String resultBlankRoom = reservationService.register(blankRoom);
+        String resultBlankClient = reservationService.register(blankClient);
+        String resultBlankDate = reservationService.register(blankDate);
+
+        assertAll(
+                () -> assertEquals(
+                        "Debe ingresar los datos requeridos",
+                        resultBlankRoom
+                ),
+                () -> assertEquals(
+                        "Debe ingresar los datos requeridos",
+                        resultBlankClient
+                ),
+                () -> assertEquals(
+                        "Debe ingresar los datos requeridos",
+                        resultBlankDate
+                ),
+                () -> verify(reservationRepository, never()).save(blankRoom),
+                () -> verify(reservationRepository, never()).save(blankClient),
+                () -> verify(reservationRepository, never()).save(blankDate)
+        );
+    }
+
+
 }

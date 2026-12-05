@@ -57,10 +57,11 @@ class ReservationServiceTest {
 
         assertAll(
                 () -> assertEquals(
-                        "Número de habitación inválido",
+                        "Ingrese una habitación valida",
                         result
                 ),
                 () -> verify(reservationRepository, never()).save(reservation)
         );
     }
+
 }

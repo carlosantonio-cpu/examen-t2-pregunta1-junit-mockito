@@ -64,4 +64,27 @@ class ReservationServiceTest {
         );
     }
 
+
+    @Test
+    @DisplayName("TC-03: Rechazar un nombre de cliente inválido")
+    void shouldRejectReservationWithInvalidClientName() {
+
+        Reservation reservation = new Reservation(
+                "123",
+                "Ana",
+                LocalDate.now().plusDays(1)
+        );
+
+        String result = reservationService.register(reservation);
+
+        assertAll(
+                () -> assertEquals(
+                        "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres",
+                        result
+                ),
+                () -> verify(reservationRepository, never()).save(reservation)
+        );
+    }
+
+
 }
